@@ -11,9 +11,14 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#009ADA',
     icons: [
       {
-        src: '/images/tittle/bleach-anime.gif',
-        sizes: 'any',
-        type: 'image/gif',
+        src: '/favicon.png',
+        sizes: '128x128',
+        type: 'image/png',
+      },
+      {
+        src: '/apple-icon.png',
+        sizes: '180x180',
+        type: 'image/png',
       },
     ],
   }

@@ -69,9 +69,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: '/images/tittle/bleach-anime.gif', type: 'image/gif' }],
-    shortcut: '/images/tittle/bleach-anime.gif',
-    apple: '/images/tittle/bleach-anime.gif',
+    icon: [{ url: '/favicon.png', type: 'image/png', sizes: '128x128' }],
+    shortcut: '/favicon.png',
+    apple: '/apple-icon.png',
   },
   openGraph: {
     title: 'SangBejoo — Ayub Subagiya | Backend & Cloud Engineer',
