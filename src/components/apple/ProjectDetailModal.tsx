@@ -46,24 +46,24 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Apple Sheet Bar */}
-        <div className="flex items-center justify-between px-6 py-3.5 border-b-2 border-[#1D1D1F]/10 bg-[#F5F1E6]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-apple-border bg-apple-surface-subtle">
           <div className="flex items-center gap-2">
-            <span className="apple-badge !py-0.5 !text-[11px] !bg-apple-blue/10 !text-apple-blue !border-apple-blue/20">
+            <span className="apple-badge">
               {project.organization.name}
             </span>
             {project.boss && (
-              <span className="apple-badge !py-0.5 !text-[11px] !bg-amber-500/10 !text-amber-600 !border-amber-500/30">
-                Flagship Platform
+              <span className="apple-badge">
+                Flagship
               </span>
             )}
           </div>
 
           <button
             onClick={onClose}
-            className="w-7 h-7 rounded-full bg-[#1D1D1F]/5 hover:bg-[#1D1D1F]/10 flex items-center justify-center text-apple-text-secondary hover:text-[#1D1D1F] transition-colors"
-            aria-label="Close modal"
+            className="w-8 h-8 rounded-full bg-apple-text/5 hover:bg-apple-text/10 flex items-center justify-center text-apple-text-secondary hover:text-apple-text transition-colors"
+            aria-label="Close"
           >
-            <X size={14} />
+            <X size={16} strokeWidth={1.5} />
           </button>
         </div>
 
@@ -71,7 +71,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {/* Title & Subtitle */}
           <div>
-            <h2 className="text-title2 font-bold text-apple-text tracking-tight">
+            <h2 className="text-title2 font-medium text-apple-text">
               {project.name}
             </h2>
             <p className="text-caption text-apple-text-secondary mt-1">
@@ -81,8 +81,8 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
           {/* Screenshot Carousel */}
           {project.images && project.images.length > 0 && (
-            <div className="space-y-2.5">
-              <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#EFE9D8] border-2 border-[#1D1D1F]/10">
+            <div className="space-y-2">
+              <div className="relative aspect-video w-full rounded-lg overflow-hidden bg-apple-surface-subtle border border-apple-border">
                 <Image
                   src={project.images[imgIdx]}
                   alt={`${project.name} preview`}
@@ -97,21 +97,21 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                       onClick={() =>
                         setImgIdx((prev) => (prev - 1 + project.images.length) % project.images.length)
                       }
-                      className="absolute left-2.5 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur border border-white/10 transition-colors"
+                      className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white transition-colors"
                       aria-label="Previous image"
                     >
-                      <ChevronLeft size={16} />
+                      <ChevronLeft size={16} strokeWidth={1.5} />
                     </button>
                     <button
                       onClick={() =>
                         setImgIdx((prev) => (prev + 1) % project.images.length)
                       }
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur border border-white/10 transition-colors"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white transition-colors"
                       aria-label="Next image"
                     >
-                      <ChevronRight size={16} />
+                      <ChevronRight size={16} strokeWidth={1.5} />
                     </button>
-                    <div className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/70 border border-white/10 text-[10px] font-mono text-apple-text-secondary">
+                    <div className="absolute bottom-4 right-4 px-2 py-1 rounded bg-black/70 text-caption font-mono tabular-nums text-white">
                       {imgIdx + 1} / {project.images.length}
                     </div>
                   </>
@@ -125,10 +125,10 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                     <button
                       key={src}
                       onClick={() => setImgIdx(i)}
-                      className={`relative w-14 h-9 rounded-md overflow-hidden border shrink-0 transition-all ${
+                      className={`relative w-14 h-9 rounded-md overflow-hidden border shrink-0 transition-opacity ${
                         imgIdx === i
-                          ? 'border-apple-blue shadow-sm opacity-100'
-                          : 'border-apple-border opacity-50 hover:opacity-100'
+                          ? 'border-apple-blue opacity-100'
+                          : 'border-apple-border opacity-60 hover:opacity-100'
                       }`}
                     >
                       <Image src={src} alt="thumbnail" fill className="object-cover" />
@@ -140,24 +140,22 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
           )}
 
           {/* Architecture Overview */}
-          <div className="p-4 rounded-xl bg-white border-2 border-[#1D1D1F]/10 space-y-2">
-            <div className="text-caption font-semibold text-apple-text uppercase tracking-wider">
-              System Architecture & Core Engineering
-            </div>
+          <div className="p-4 rounded-lg bg-white border border-apple-border space-y-2">
+            <p className="text-caption text-apple-text-secondary">Overview</p>
             <p className="text-body text-apple-text-secondary leading-relaxed">
               {project.description}
             </p>
-            <div className="text-caption text-apple-blue pt-1">
-              Key Metric: {project.highlight}
-            </div>
+            <p className="text-caption text-apple-text-secondary pt-1">
+              Highlight: {project.highlight}
+            </p>
           </div>
 
           {/* Demo Credentials if applicable */}
           {project.testCredentials && (
-            <div className="p-3.5 rounded-xl bg-apple-blue/5 border border-apple-blue/20 text-caption font-mono flex items-center gap-2">
-              <Key size={14} className="text-apple-blue shrink-0" />
+            <div className="p-4 rounded-lg bg-apple-surface-subtle border border-apple-border text-caption flex items-center gap-2">
+              <Key size={16} strokeWidth={1.5} className="text-apple-text-secondary shrink-0" aria-hidden="true" />
               <div className="text-apple-text-secondary">
-                <span className="text-apple-text font-medium">Demo Access:</span> Email:{' '}
+                <span className="text-apple-text">Demo access:</span> Email:{' '}
                 <code className="text-apple-text">{project.testCredentials.email}</code> • Password:{' '}
                 <code className="text-apple-text">{project.testCredentials.password}</code>
               </div>
@@ -166,15 +164,15 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
           {/* Tech Stack */}
           <div className="space-y-2">
-            <div className="flex items-center gap-1.5 text-caption font-semibold text-apple-text-secondary uppercase tracking-wider">
-              <Layers size={13} />
-              <span>Technology Stack</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
+            <p className="flex items-center gap-2 text-caption text-apple-text-secondary">
+              <Layers size={16} strokeWidth={1.5} aria-hidden="true" />
+              <span>Stack</span>
+            </p>
+            <div className="flex flex-wrap gap-2">
               {project.stack.map((s) => (
                 <span
                   key={s}
-                  className="px-2.5 py-1 rounded-md bg-[#1D1D1F]/[0.04] border border-[#1D1D1F]/10 text-caption font-mono text-apple-text-secondary"
+                  className="px-2 py-1 rounded-md bg-apple-surface-subtle border border-apple-border text-caption text-apple-text-secondary"
                 >
                   {s}
                 </span>
@@ -184,8 +182,8 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
         </div>
 
         {/* Modal Action Footer */}
-        <div className="px-6 py-3.5 border-t-2 border-[#1D1D1F]/10 bg-[#F5F1E6] flex flex-wrap items-center justify-between gap-3">
-          <div className="flex gap-2.5">
+        <div className="px-6 py-4 border-t border-apple-border bg-apple-surface-subtle flex flex-wrap items-center justify-between gap-3">
+          <div className="flex gap-2">
             {project.demoUrl && (
               <a
                 href={project.demoUrl}
@@ -193,8 +191,8 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 rel="noopener noreferrer"
                 className="apple-btn-primary !h-8 !text-caption"
               >
-                <span>{project.demoText || 'Launch Platform'}</span>
-                <ExternalLink size={13} />
+                <span>{project.demoText || 'Launch platform'}</span>
+                <ExternalLink size={16} strokeWidth={1.5} aria-hidden="true" />
               </a>
             )}
             {(project.codeLink || project.repoUrl) && (
@@ -204,17 +202,17 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 rel="noopener noreferrer"
                 className="apple-btn-secondary !h-8 !text-caption"
               >
-                <Github size={13} />
-                <span>Source Code</span>
+                <Github size={16} strokeWidth={1.5} aria-hidden="true" />
+                <span>Source code</span>
               </a>
             )}
           </div>
 
           <button
             onClick={onClose}
-            className="text-caption font-mono text-apple-text-tertiary hover:text-apple-text"
+            className="text-caption text-apple-text-tertiary hover:text-apple-text transition-colors"
           >
-            Press Esc to dismiss
+            Press Esc to close
           </button>
         </div>
       </div>

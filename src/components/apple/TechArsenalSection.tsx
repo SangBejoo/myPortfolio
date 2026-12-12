@@ -17,16 +17,16 @@ export function TechArsenalSection() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-caption font-semibold text-apple-blue tracking-wider uppercase">
-              <Layers size={13} />
-              <span>Technology & Tooling</span>
-            </div>
-            <h2 className="text-title1 font-bold text-apple-text tracking-tight">
-              Technical Arsenal
+            <p className="flex items-center gap-2 text-caption text-apple-text-secondary">
+              <Layers size={16} strokeWidth={1.5} aria-hidden="true" />
+              <span>Stack</span>
+            </p>
+            <h2 className="text-title1 font-medium text-apple-text">
+              Technical stack
             </h2>
           </div>
           <p className="text-caption text-apple-text-secondary">
-            Core stack chosen for concurrency, memory efficiency, and distributed scale.
+            Core stack for concurrency, memory efficiency, and distributed scale
           </p>
         </div>
 
@@ -37,24 +37,23 @@ export function TechArsenalSection() {
             return (
               <div
                 key={cat}
-                className="apple-card p-5 space-y-3.5"
+                className="apple-card p-5 space-y-4"
               >
-                <h3 className="text-caption font-semibold text-apple-text uppercase tracking-wider border-b border-apple-border pb-2">
+                <h3 className="text-caption font-medium text-apple-text border-b border-apple-border pb-2">
                   {cat}
                 </h3>
 
-                <ul className="space-y-2.5">
+                <ul className="space-y-3">
                   {items.map((tech) => (
                     <li
                       key={tech.name}
-                      className="flex items-center justify-between text-body"
+                      className="flex items-center justify-between gap-4 text-body"
                     >
-                      <span className="flex items-center gap-2 font-medium text-apple-text">
-                        <span className="text-base">{tech.icon}</span>
-                        <span>{tech.name}</span>
+                      <span className="font-normal text-apple-text">
+                        {tech.name}
                       </span>
                       {tech.level && (
-                        <span className="text-[11px] font-mono text-apple-text-tertiary">
+                        <span className="text-caption font-mono text-apple-text-tertiary text-right">
                           {tech.level}
                         </span>
                       )}

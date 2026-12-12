@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { Award, ExternalLink, X } from 'lucide-react'
+import { Award, ExternalLink, X, ArrowUpRight } from 'lucide-react'
 import { portfolioData, CertificationData } from '@/data/portfolioData'
 
 export function CertificationsSection() {
@@ -14,16 +14,16 @@ export function CertificationsSection() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-caption font-semibold text-apple-blue tracking-wider uppercase">
-              <Award size={13} />
-              <span>Accreditations</span>
-            </div>
-            <h2 className="text-title1 font-bold text-apple-text tracking-tight">
+            <p className="flex items-center gap-2 text-caption text-apple-text-secondary">
+              <Award size={16} strokeWidth={1.5} aria-hidden="true" />
+              <span>Credentials</span>
+            </p>
+            <h2 className="text-title1 font-medium text-apple-text">
               Certifications
             </h2>
           </div>
           <p className="text-caption text-apple-text-secondary">
-            Industry-validated qualifications and specialized engineering credentials.
+            Industry certifications and professional qualifications
           </p>
         </div>
 
@@ -36,18 +36,17 @@ export function CertificationsSection() {
               className="apple-card p-4 flex flex-col justify-between cursor-pointer group"
             >
               <div className="space-y-3">
-                {/* Badge Image Thumbnail */}
-                <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#EFE9D8] border border-apple-border">
+                <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-apple-surface-subtle border border-apple-border">
                   <Image
                     src={cert.badgeImage}
                     alt={cert.name}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="object-cover"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-subhead font-semibold text-apple-text group-hover:text-apple-blue transition-colors line-clamp-2">
+                  <h3 className="text-subhead font-medium text-apple-text line-clamp-2">
                     {cert.name}
                   </h3>
                   <p className="text-caption text-apple-text-secondary line-clamp-1">
@@ -56,10 +55,11 @@ export function CertificationsSection() {
                 </div>
               </div>
 
-              <div className="pt-4 mt-2 border-t border-apple-border flex items-center justify-between text-[11px] font-mono">
-                <span className="text-apple-text-tertiary">{cert.date}</span>
-                <span className="text-apple-blue font-medium flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                  View ↗
+              <div className="pt-4 mt-2 border-t border-apple-border flex items-center justify-between text-caption">
+                <span className="tabular-nums text-apple-text-tertiary">{cert.date}</span>
+                <span className="text-apple-text-secondary flex items-center gap-1">
+                  View
+                  <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
                 </span>
               </div>
             </div>
@@ -78,18 +78,19 @@ export function CertificationsSection() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <span className="apple-badge !text-apple-blue !bg-apple-blue/10 !border-apple-blue/20">
+              <span className="apple-badge">
                 {activeCert.issuer}
               </span>
               <button
                 onClick={() => setActiveCert(null)}
-                className="w-7 h-7 rounded-full bg-[#1D1D1F]/5 hover:bg-[#1D1D1F]/10 flex items-center justify-center text-apple-text-secondary hover:text-[#1D1D1F]"
+                className="w-8 h-8 rounded-full bg-apple-text/5 hover:bg-apple-text/10 flex items-center justify-center text-apple-text-secondary hover:text-apple-text transition-colors"
+                aria-label="Close"
               >
-                <X size={14} />
+                <X size={16} strokeWidth={1.5} />
               </button>
             </div>
 
-            <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#EFE9D8] border border-apple-border">
+            <div className="relative aspect-video w-full rounded-lg overflow-hidden bg-apple-surface-subtle border border-apple-border">
               <Image
                 src={activeCert.badgeImage}
                 alt={activeCert.name}
@@ -99,11 +100,11 @@ export function CertificationsSection() {
             </div>
 
             <div>
-              <h3 className="text-title3 font-bold text-apple-text">
+              <h3 className="text-title3 font-medium text-apple-text">
                 {activeCert.name}
               </h3>
               <p className="text-caption text-apple-text-secondary mt-1">
-                Issued: {activeCert.date}
+                Issued {activeCert.date}
               </p>
               {activeCert.description && (
                 <p className="text-body text-apple-text-secondary mt-2 leading-relaxed">
@@ -120,15 +121,15 @@ export function CertificationsSection() {
                   rel="noopener noreferrer"
                   className="apple-btn-primary !h-8 !text-caption"
                 >
-                  <span>Verify Credential</span>
-                  <ExternalLink size={13} />
+                  <span>Verify credential</span>
+                  <ExternalLink size={16} strokeWidth={1.5} aria-hidden="true" />
                 </a>
               )}
               <button
                 onClick={() => setActiveCert(null)}
                 className="apple-btn-secondary !h-8 !text-caption"
               >
-                Dismiss
+                Close
               </button>
             </div>
           </div>

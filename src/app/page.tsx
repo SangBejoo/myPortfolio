@@ -21,8 +21,8 @@ const ShootingRangeScene = dynamic(
     ssr: false,
     loading: () => (
       <div className="w-full h-screen flex flex-col items-center justify-center gap-3 bg-black text-white">
-        <Crosshair size={28} className="animate-spin text-[#0A84FF]" style={{ animationDuration: '3s' }} />
-        <p className="font-mono text-xs tracking-widest text-gray-400">LOADING RANGE…</p>
+        <Crosshair size={24} strokeWidth={1.5} className="text-[#0A84FF]" aria-hidden="true" />
+        <p className="text-caption text-gray-400">Loading range…</p>
       </div>
     ),
   }
@@ -130,11 +130,12 @@ export default function Home() {
       {/* Floating re-entry to the range */}
       <button
         onClick={handleBackToBriefing}
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A84FF] hover:bg-[#0071E3] text-white font-mono text-xs font-bold tracking-wider shadow-lg transition-all active:scale-95"
-        title="Play the interactive 3D shooting-range portfolio"
+        className="fixed bottom-4 right-4 z-50 flex items-center gap-2 h-10 px-4 rounded-lg bg-apple-text text-white text-caption shadow-md transition-colors hover:bg-apple-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-apple-blue"
+        title="Open the shooting-range portfolio"
+        aria-label="Open the shooting-range portfolio"
       >
-        <Crosshair size={14} />
-        <span>ENTER THE RANGE</span>
+        <Crosshair size={16} strokeWidth={1.5} aria-hidden="true" />
+        <span>Range</span>
       </button>
     </div>
   )

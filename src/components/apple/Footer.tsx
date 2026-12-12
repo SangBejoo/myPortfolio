@@ -18,14 +18,14 @@ export function Footer() {
         </div>
 
         <div className="flex items-center gap-4">
-          <span className="text-[11px] font-mono">Clean • Compact • Zero-Lag</span>
+          <span>Backend · Cloud · Distributed systems</span>
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1D1D1F]/5 hover:bg-[#1D1D1F]/10 text-apple-text-secondary hover:text-[#1D1D1F] transition-colors"
+            className="flex items-center gap-2 px-3 py-1 rounded-md bg-apple-text/5 hover:bg-apple-text/10 text-apple-text-secondary hover:text-apple-text transition-colors"
             aria-label="Scroll back to top"
           >
             <span>Top</span>
-            <ArrowUp size={12} />
+            <ArrowUp size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
       </div>

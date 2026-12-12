@@ -22,6 +22,7 @@ export interface ProfileData {
   stats: ProfileStat[]
   contacts: ProfileContact[]
   resumeUrl?: string
+  resumeLabel?: string
 }
 
 export interface CertificationData {
@@ -70,7 +71,7 @@ export interface ExperienceData {
 export interface TechItem {
   name: string
   category: 'Languages' | 'Cloud & DevOps' | 'Databases & Cache' | 'Frameworks'
-  icon: string
+  icon?: string
   level?: string
 }
 
@@ -95,18 +96,19 @@ export const portfolioData: PortfolioConfig = {
       { src: '/images/author/profile.jpg', label: 'Ayub — Casual', desc: 'Field & Outdoor' },
     ],
     stats: [
-      { label: 'Years Experience', value: '2+', detail: 'Enterprise & Microservices' },
-      { label: 'Production Systems', value: '10+', detail: 'High Concurrency' },
-      { label: 'Certifications', value: '4', detail: 'Cloud & Professional' },
-      { label: 'Core Stack', value: 'Go / GCP', detail: 'Postgres & Redis' },
+      { label: 'Years experience', detail: 'Enterprise & microservices', value: '2' },
+      { label: 'Shipped projects', detail: 'Production systems', value: '8' },
+      { label: 'Certifications', detail: 'Cloud & professional', value: '4' },
+      { label: 'Core stack', detail: 'PostgreSQL & Redis', value: 'Go / GCP' },
     ],
     contacts: [
       { type: 'email', label: 'Email', url: 'mailto:ayubsubagiya@gmail.com', icon: 'Mail' },
       { type: 'linkedin', label: 'LinkedIn', url: 'https://linkedin.com/in/ayub-subagiya', icon: 'Linkedin' },
       { type: 'github', label: 'GitHub', url: 'https://github.com/sangbejoo', icon: 'Github' },
-      { type: 'resume', label: 'Download CV', url: '/images/projects/Sertifikat Studi Idependent .pdf', icon: 'FileText' },
+      { type: 'cert', label: 'Bangkit certificate', url: '/images/projects/Sertifikat Studi Idependent .pdf', icon: 'FileText' },
     ],
     resumeUrl: '/images/projects/Sertifikat Studi Idependent .pdf',
+    resumeLabel: 'Bangkit certificate (PDF)',
   },
   certifications: [
     {
@@ -151,7 +153,7 @@ export const portfolioData: PortfolioConfig = {
     {
       id: 'intelecto',
       name: 'Intelecto — LMS & Digital Book Ecosystem',
-      subtitle: 'FLAGSHIP BOSS TARGET // High-Concurrency Multi-Tenant Platform & Parent Portal',
+      subtitle: 'High-concurrency multi-tenant platform & parent portal',
       organization: {
         name: 'Penerbit Erlangga',
         category: 'erlangga',
@@ -176,11 +178,6 @@ export const portfolioData: PortfolioConfig = {
         '/images/projects/intelecto/Screenshot 2026-08-31 222344.png',
         '/images/projects/intelecto/Screenshot 2026-08-31 222354.png',
         '/images/projects/Intelecto-parent/WhatsApp Image 2026-11-14 at 2.48.41 PM.jpeg',
-        '/images/projects/Atinout/Screenshot 2026-03-29 061953.png',
-        '/images/projects/Atinout/Screenshot 2026-03-28 095839.png',
-        '/images/projects/Atinout/Screenshot 2026-03-28 101818.png',
-        '/images/projects/Atinout/Screenshot 2026-03-29 062431.png',
-        '/images/projects/Atinout/Screenshot 2026-03-29 072428.png',
       ],
       demoUrl: 'https://lms-intelecto.erlangga.co.id',
       demoText: 'Launch Live Platform',
@@ -195,8 +192,8 @@ export const portfolioData: PortfolioConfig = {
         badge: 'ERLANGGA',
         logo: '/images/erlangga.jpg',
       },
-      description: 'Zero-downtime exam platform with active device anti-cheat locking, sub-millisecond answer auto-save via Redis, and high-concurrency submission bursts when hundreds of examinees submit simultaneously.',
-      highlight: '99.9% Uptime • Anti-Cheat Lock • Concurrency Batching • WebSockets',
+      description: 'Exam platform with active device anti-cheat locking, Redis-backed answer auto-save, and high-concurrency submission bursts when hundreds of examinees submit simultaneously.',
+      highlight: 'Anti-cheat lock • Redis auto-save • Concurrency batching • WebSockets',
       stack: ['Golang', 'Next.js', 'MySQL', 'WebSockets', 'Redis', 'Docker'],
       images: [
         '/images/projects/cbt-main.png',
@@ -248,8 +245,8 @@ export const portfolioData: PortfolioConfig = {
         badge: 'BLUE BIRD',
         logo: '/images/bluebird.png',
       },
-      description: 'Sub-50ms latency geospatial fleet tracking and parking lot occupancy monitoring system engineered during tenure at PT Blue Bird Group using Go, gRPC streaming, Tile38 geofencing, and PostgreSQL GIS.',
-      highlight: 'Sub-50ms Latency • GIS Heatmaps • Tile38 Geofencing • gRPC Streaming',
+      description: 'Geospatial fleet tracking and parking lot occupancy monitoring system engineered during tenure at PT Blue Bird Group using Go, gRPC streaming, Tile38 geofencing, and PostgreSQL GIS.',
+      highlight: 'GIS heatmaps • Tile38 geofencing • gRPC streaming',
       stack: ['Golang', 'gRPC', 'PostgreSQL GIS', 'Tile38', 'GCP', 'Docker'],
       images: [
         '/images/projects/parking-main.png',
@@ -279,6 +276,11 @@ export const portfolioData: PortfolioConfig = {
         '/images/projects/Atinout/Screenshot 2026-11-14 150423.png',
         '/images/projects/Atinout/Screenshot 2026-11-14 150443.png',
         '/images/projects/Atinout/Screenshot 2026-11-14 150508.png',
+        '/images/projects/Atinout/Screenshot 2026-03-29 061953.png',
+        '/images/projects/Atinout/Screenshot 2026-03-28 095839.png',
+        '/images/projects/Atinout/Screenshot 2026-03-28 101818.png',
+        '/images/projects/Atinout/Screenshot 2026-03-29 062431.png',
+        '/images/projects/Atinout/Screenshot 2026-03-29 072428.png',
       ],
       demoUrl: 'https://www.atinout.site/#/',
       demoText: 'Launch Live Web Platform',
@@ -292,8 +294,8 @@ export const portfolioData: PortfolioConfig = {
         category: 'independent',
         badge: 'MICROSERVICES',
       },
-      description: 'End-to-end dormitory housing platform with multi-tier RBAC (Superadmin, Staff, Tenant), automated Midtrans payment webhooks, asynchronous billing queues, and 100% black-box test coverage.',
-      highlight: '100% Black-box Tests • Midtrans Payments • Async Queue • Strict RBAC',
+      description: 'End-to-end dormitory housing platform with multi-tier RBAC (Superadmin, Staff, Tenant), automated Midtrans payment webhooks, and asynchronous billing queues.',
+      highlight: 'Midtrans payments • Async queue • Strict RBAC',
       stack: ['Go', 'gRPC', 'React', 'Docker', 'PostgreSQL', 'Midtrans'],
       images: [
         '/images/projects/rusunawa-main.png',
@@ -385,19 +387,19 @@ export const portfolioData: PortfolioConfig = {
     },
   ],
   techStack: [
-    { name: 'Golang', category: 'Languages', icon: '⚡', level: 'Core Expertise' },
-    { name: 'Python', category: 'Languages', icon: '🐍', level: 'Advanced' },
-    { name: 'TypeScript', category: 'Languages', icon: '📘', level: 'Proficient' },
-    { name: 'Google Cloud (GCP)', category: 'Cloud & DevOps', icon: '☁️', level: 'Certified' },
-    { name: 'Docker', category: 'Cloud & DevOps', icon: '🐳', level: 'Production' },
-    { name: 'Kubernetes', category: 'Cloud & DevOps', icon: '☸️', level: 'Orchestration' },
-    { name: 'Terraform', category: 'Cloud & DevOps', icon: '📦', level: 'IaC' },
-    { name: 'PostgreSQL & GIS', category: 'Databases & Cache', icon: '🐘', level: 'Advanced' },
-    { name: 'Redis', category: 'Databases & Cache', icon: '🔴', level: 'Caching & Queues' },
-    { name: 'MySQL', category: 'Databases & Cache', icon: '🐬', level: 'Relational' },
-    { name: 'Tile38', category: 'Databases & Cache', icon: '📍', level: 'Geospatial' },
-    { name: 'gRPC & Protocol Buffers', category: 'Frameworks', icon: '🔗', level: 'Microservices' },
-    { name: 'Gin & Fiber', category: 'Frameworks', icon: '🍸', level: 'High Concurrency' },
-    { name: 'Next.js & React', category: 'Frameworks', icon: '▲', level: 'Full Stack' },
+    { name: 'Golang', category: 'Languages', level: 'Core expertise' },
+    { name: 'Python', category: 'Languages', level: 'Advanced' },
+    { name: 'TypeScript', category: 'Languages', level: 'Proficient' },
+    { name: 'Google Cloud (GCP)', category: 'Cloud & DevOps', level: 'Certified' },
+    { name: 'Docker', category: 'Cloud & DevOps', level: 'Production' },
+    { name: 'Kubernetes', category: 'Cloud & DevOps', level: 'Orchestration' },
+    { name: 'Terraform', category: 'Cloud & DevOps', level: 'IaC' },
+    { name: 'PostgreSQL & GIS', category: 'Databases & Cache', level: 'Advanced' },
+    { name: 'Redis', category: 'Databases & Cache', level: 'Caching & queues' },
+    { name: 'MySQL', category: 'Databases & Cache', level: 'Relational' },
+    { name: 'Tile38', category: 'Databases & Cache', level: 'Geospatial' },
+    { name: 'gRPC & Protocol Buffers', category: 'Frameworks', level: 'Microservices' },
+    { name: 'Gin & Fiber', category: 'Frameworks', level: 'High concurrency' },
+    { name: 'Next.js & React', category: 'Frameworks', level: 'Full stack' },
   ],
 }

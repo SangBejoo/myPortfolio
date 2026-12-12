@@ -14,20 +14,20 @@ export function Hero() {
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Typographic Content Column */}
           <div className="lg:col-span-8 space-y-6">
-            {/* Status Pill */}
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-apple-surface border border-apple-border text-caption text-apple-text-secondary">
-              <span className="w-2 h-2 rounded-full bg-apple-green animate-pulse" />
+            {/* Status */}
+            <div className="flex items-center gap-2 text-caption text-apple-text-secondary">
+              <span className="w-2 h-2 rounded-full bg-apple-green" aria-hidden="true" />
               <span>Staff Web Programmer</span>
-              <span className="text-apple-text-tertiary">•</span>
-              <span className="text-apple-text font-medium">Penerbit Erlangga</span>
+              <span className="text-apple-text-tertiary" aria-hidden="true">•</span>
+              <span className="text-apple-text">Penerbit Erlangga</span>
             </div>
 
             {/* Main Headline */}
             <div className="space-y-2">
-              <h1 className="text-title1 sm:text-largeTitle font-bold text-apple-text tracking-tight leading-tight">
+              <h1 className="text-title1 sm:text-largeTitle font-medium text-apple-text leading-tight">
                 {portfolioData.profile.name}
               </h1>
-              <p className="text-title3 sm:text-title2 text-apple-blue font-medium tracking-tight">
+              <p className="text-title3 sm:text-title2 text-apple-blue font-normal">
                 {portfolioData.profile.role}
               </p>
             </div>
@@ -38,23 +38,43 @@ export function Hero() {
             </p>
 
             {/* Location & Quick Meta */}
-            <div className="flex items-center gap-4 text-caption text-apple-text-tertiary font-mono">
-              <span className="flex items-center gap-1.5 text-apple-text-secondary">
-                <MapPin size={13} className="text-apple-blue" />
+            <div className="flex flex-wrap items-center gap-4 text-caption text-apple-text-secondary">
+              <span className="flex items-center gap-2">
+                <MapPin size={16} strokeWidth={1.5} aria-hidden="true" />
                 {portfolioData.profile.location}
               </span>
-              <span>•</span>
-              <span className="flex items-center gap-1.5 text-apple-text-secondary">
-                <CheckCircle2 size={13} className="text-apple-green" />
-                Open for High-Impact Roles
+              <span aria-hidden="true">•</span>
+              <span className="flex items-center gap-2">
+                <CheckCircle2 size={16} strokeWidth={1.5} aria-hidden="true" />
+                Open to backend roles
               </span>
+              <span aria-hidden="true">•</span>
+              <a
+                href="https://github.com/sangbejoo"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-apple-text transition-colors"
+              >
+                <Github size={16} strokeWidth={1.5} aria-hidden="true" />
+                GitHub
+              </a>
+              <span aria-hidden="true">•</span>
+              <a
+                href="https://linkedin.com/in/ayub-subagiya"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-apple-text transition-colors"
+              >
+                <Linkedin size={16} strokeWidth={1.5} aria-hidden="true" />
+                LinkedIn
+              </a>
             </div>
 
             {/* Primary Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a href="#projects" className="apple-btn-primary">
-                <span>View Selected Systems</span>
-                <ArrowRight size={14} />
+                <span>View projects</span>
+                <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </a>
 
               <a
@@ -63,28 +83,8 @@ export function Hero() {
                 rel="noopener noreferrer"
                 className="apple-btn-secondary"
               >
-                <Download size={14} />
-                <span>Download CV</span>
-              </a>
-
-              <a
-                href="https://github.com/sangbejoo"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="apple-btn-secondary !px-3"
-                aria-label="GitHub Profile"
-              >
-                <Github size={15} />
-              </a>
-
-              <a
-                href="https://linkedin.com/in/ayub-subagiya"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="apple-btn-secondary !px-3"
-                aria-label="LinkedIn Profile"
-              >
-                <Linkedin size={15} />
+                <Download size={16} strokeWidth={1.5} aria-hidden="true" />
+                <span>{portfolioData.profile.resumeLabel ?? 'Download CV'}</span>
               </a>
             </div>
           </div>
@@ -96,27 +96,24 @@ export function Hero() {
                 src={portfolioData.profile.photos[photoIdx].src}
                 alt={portfolioData.profile.photos[photoIdx].label}
                 fill
-                className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                className="object-cover object-top"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
-
-              <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-white/90 font-mono">
-                <span>{portfolioData.profile.photos[photoIdx].desc}</span>
-              </div>
             </div>
 
-            {/* Photo toggle chips */}
-            <div className="flex gap-1.5 mt-3">
+            {/* Photo toggle */}
+            <div className="flex gap-2 mt-4" role="tablist" aria-label="Photo">
               {portfolioData.profile.photos.map((p, idx) => (
                 <button
                   key={p.src}
+                  role="tab"
+                  aria-selected={photoIdx === idx}
                   onClick={() => setPhotoIdx(idx)}
-                    className={`px-2.5 py-1 rounded-md text-caption font-mono transition-all border-2 ${
-                      photoIdx === idx
-                        ? 'bg-[#1D1D1F] text-white border-[#1D1D1F] shadow-[2px_2px_0_rgba(29,29,31,0.25)]'
-                        : 'bg-transparent border-transparent text-apple-text-tertiary hover:text-apple-text-secondary'
-                    }`}
+                  className={`px-3 py-1 rounded-lg text-caption transition-colors border ${
+                    photoIdx === idx
+                      ? 'bg-apple-text text-white border-apple-text'
+                      : 'border-apple-border text-apple-text-secondary hover:text-apple-text'
+                  }`}
                 >
                   {idx === 0 ? 'Formal' : 'Field'}
                 </button>
@@ -125,24 +122,15 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Compact Metrics Strip (Apple Grid) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-12 pt-8 border-t border-apple-border">
+        {/* Compact Metrics Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-apple-border">
           {portfolioData.profile.stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="p-4 rounded-xl bg-apple-surface/60 border border-apple-border"
-            >
-              <div className="text-title2 font-bold text-apple-text tracking-tight">
-                {stat.value}
-              </div>
-              <div className="text-caption font-medium text-apple-text-secondary mt-0.5">
+            <div key={stat.label} className="space-y-1">
+              <div className="text-title2 font-medium tabular-nums text-apple-text">{stat.value}</div>
+              <div className="text-caption text-apple-text-secondary">
                 {stat.label}
+                {stat.detail ? <span className="text-apple-text-tertiary"> · {stat.detail}</span> : null}
               </div>
-              {stat.detail && (
-                <div className="text-[11px] text-apple-text-tertiary mt-1 font-mono">
-                  {stat.detail}
-                </div>
-              )}
             </div>
           ))}
         </div>

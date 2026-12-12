@@ -47,13 +47,13 @@ module.exports = {
       },
       fontSize: {
         // Apple HIG Strict 6-step scale
-        caption: ['12px', { lineHeight: '1.33', letterSpacing: '-0.01em' }],
-        body: ['14px', { lineHeight: '1.5', letterSpacing: '-0.015em' }],
-        subhead: ['16px', { lineHeight: '1.4', letterSpacing: '-0.02em' }],
-        title3: ['19px', { lineHeight: '1.35', letterSpacing: '-0.025em' }],
-        title2: ['24px', { lineHeight: '1.25', letterSpacing: '-0.03em' }],
-        title1: ['32px', { lineHeight: '1.2', letterSpacing: '-0.035em' }],
-        largeTitle: ['42px', { lineHeight: '1.15', letterSpacing: '-0.04em' }],
+        caption: ['12px', { lineHeight: '1.33', letterSpacing: '0' }],
+        body: ['14px', { lineHeight: '1.5', letterSpacing: '0' }],
+        subhead: ['16px', { lineHeight: '1.4', letterSpacing: '0' }],
+        title3: ['19px', { lineHeight: '1.35', letterSpacing: '-0.01em' }],
+        title2: ['24px', { lineHeight: '1.25', letterSpacing: '-0.02em' }],
+        title1: ['32px', { lineHeight: '1.2', letterSpacing: '-0.02em' }],
+        largeTitle: ['42px', { lineHeight: '1.15', letterSpacing: '-0.03em' }],
       },
       borderRadius: {
         appleSmall: '8px',
