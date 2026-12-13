@@ -52,6 +52,35 @@ interface Particle {
 
 const MAX_AMMO = 12
 
+// Scoring (#1 gamification): base per target type, boss chip pays partial.
+const SCORE_BY_CATEGORY: Record<string, number> = {
+  profile: 100,
+  project: 150,
+  cert: 200,
+  contact: 100,
+  boss: 500,
+}
+const BOSS_CHIP_SCORE = 100
+const BEST_SCORE_KEY = 'range-best-score-v1'
+const BEST_ACCURACY_KEY = 'range-best-accuracy-v1'
+
+function readBest(key: string): number {
+  try {
+    const v = Number(localStorage.getItem(key))
+    return Number.isFinite(v) && v > 0 ? v : 0
+  } catch {
+    return 0
+  }
+}
+
+function writeBest(key: string, value: number) {
+  try {
+    localStorage.setItem(key, String(Math.round(value)))
+  } catch {
+    // ponytail: storage may be unavailable (private mode); best is a nicety, never block play.
+  }
+}
+
 export function ShootingRangeScene({
   onSwitchToNormalView,
   reducedMotion = false,
@@ -73,6 +102,18 @@ export function ShootingRangeScene({
   const [isHoverLocked, setIsHoverLocked] = useState(false)
   const [isFiring, setIsFiring] = useState(false)
   const [lastHit, setLastHit] = useState(false)
+
+  // Score state: points, shots fired, hits landed. Accuracy = hits/shots.
+  const [score, setScore] = useState(0)
+  const [shotsFired, setShotsFired] = useState(0)
+  const [hitsLanded, setHitsLanded] = useState(0)
+  const [bestScore, setBestScore] = useState(0)
+  const [bestAccuracy, setBestAccuracy] = useState(0)
+
+  useEffect(() => {
+    setBestScore(readBest(BEST_SCORE_KEY))
+    setBestAccuracy(readBest(BEST_ACCURACY_KEY))
+  }, [])
 
   // Target Tracker List for HUD
   const [trackerList, setTrackerList] = useState<TargetTrackerItem[]>([])
@@ -227,6 +268,7 @@ export function ShootingRangeScene({
 
     // Fire weapon
     setAmmo((prev) => prev - 1)
+    setShotsFired((prev) => prev + 1)
     setIsFiring(true)
     setTimeout(() => setIsFiring(false), 120)
 
@@ -258,6 +300,7 @@ export function ShootingRangeScene({
 
       if (targetData) {
         setLastHit(true)
+        setHitsLanded((prev) => prev + 1)
         setTimeout(() => setLastHit(false), 260)
 
         // Spark particles at impact position
@@ -274,6 +317,7 @@ export function ShootingRangeScene({
         // Handle Boss Multi-Hit
         if (targetData.isBoss && targetData.bossHealth !== undefined && targetData.bossHealth > 1) {
           targetData.bossHealth -= 1
+          setScore((prev) => prev + BOSS_CHIP_SCORE)
           audioSystem.playBossShieldDeflect(targetData.bossHealth)
 
           // Update HUD boss state
@@ -300,6 +344,7 @@ export function ShootingRangeScene({
 
         // Target breached / cleared — pop a fresh random target behind the modal
         targetData.cleared = true
+        setScore((prev) => prev + (SCORE_BY_CATEGORY[targetData.category] ?? 100))
         audioSystem.playRevealJingle(targetData.category)
         setTimeout(() => spawnRandom(), 650)
 
@@ -405,6 +450,10 @@ export function ShootingRangeScene({
       prev ? { ...prev, cleared: false, bossHealth: bossHP } : prev
     )
     setAmmo(MAX_AMMO)
+    setScore(0)
+    setShotsFired(0)
+    setHitsLanded(0)
+    savedRunRef.current = false
     spawnRandom()
   }, [spawnRandom])
 
@@ -898,6 +947,27 @@ export function ShootingRangeScene({
   const allCleared =
     trackerList.length > 0 && clearedCount === trackerList.length
 
+  const accuracy = shotsFired > 0 ? Math.round((hitsLanded / shotsFired) * 100) : 0
+
+  // Persist bests once per completed run. Guarded by ref so re-renders
+  // and modal open/close around the final clear don't re-write.
+  const savedRunRef = useRef(false)
+  useEffect(() => {
+    if (!allCleared || savedRunRef.current) return
+    savedRunRef.current = true
+    if (score > bestScore) {
+      setBestScore(score)
+      writeBest(BEST_SCORE_KEY, score)
+    }
+    if (accuracy > bestAccuracy && shotsFired > 0) {
+      setBestAccuracy(accuracy)
+      writeBest(BEST_ACCURACY_KEY, accuracy)
+    }
+    // ponytail: bestScore/bestAccuracy intentionally excluded — compare against
+    // the values loaded at mount; mid-run updates would self-trigger saves.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allCleared, score, accuracy, shotsFired])
+
   return (
     <div className="relative w-full h-screen overflow-hidden bg-[#F5F1E6] select-none">
       {/* 3D WebGL Canvas Container */}
@@ -924,6 +994,10 @@ export function ShootingRangeScene({
         ammo={ammo}
         maxAmmo={MAX_AMMO}
         isReloading={isReloading}
+        score={score}
+        accuracy={accuracy}
+        bestScore={bestScore}
+        bestAccuracy={bestAccuracy}
         isMuted={isMuted}
         volume={volume}
         isAmbientPlaying={isAmbientPlaying}
@@ -951,8 +1025,27 @@ export function ShootingRangeScene({
             </h2>
             <p className="font-mono text-xs text-[#6E6E73] leading-relaxed">
               You popped all {trackerList.length} doodle targets and unlocked
-              every intel dossier. Run it back?
+              every intel dossier.
             </p>
+            <div className="space-y-1 font-mono text-sm text-[#1D1D1F]">
+              <p>
+                Score <span className="font-bold">{score.toLocaleString()}</span>
+                {bestScore > 0 && (
+                  <span className="text-[#6E6E73]"> (best {bestScore.toLocaleString()})</span>
+                )}
+              </p>
+              <p>
+                Accuracy <span className="font-bold">{accuracy}%</span>
+                <span className="text-[#6E6E73]"> · {shotsFired} shots</span>
+                {bestAccuracy > 0 && (
+                  <span className="text-[#6E6E73]"> (best {bestAccuracy}%)</span>
+                )}
+              </p>
+              {score >= bestScore && bestScore > 0 && (
+                <p className="text-[#0A84FF]">New personal best</p>
+              )}
+            </div>
+            <p className="font-mono text-xs text-[#6E6E73]">Run it back?</p>
             <div className="flex flex-col gap-2">
               <button
                 onClick={handleResetRange}

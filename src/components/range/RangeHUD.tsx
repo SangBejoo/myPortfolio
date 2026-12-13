@@ -29,6 +29,10 @@ interface RangeHUDProps {
   ammo: number
   maxAmmo: number
   isReloading: boolean
+  score?: number
+  accuracy?: number
+  bestScore?: number
+  bestAccuracy?: number
   isMuted: boolean
   volume: number
   isAmbientPlaying: boolean
@@ -47,6 +51,10 @@ export function RangeHUD({
   ammo,
   maxAmmo,
   isReloading,
+  score = 0,
+  accuracy = 0,
+  bestScore = 0,
+  bestAccuracy = 0,
   isMuted,
   volume,
   isAmbientPlaying,
@@ -91,6 +99,24 @@ export function RangeHUD({
               <span className="text-[10px] font-mono text-gray-300">
                 {clearedCount}/{totalCount} INTEL ({progressPercent}%)
               </span>
+            </div>
+            <div className="flex items-center gap-2 mt-1 font-mono text-[10px] text-gray-400">
+              <span>
+                SCORE <span className="text-white font-bold">{score.toLocaleString()}</span>
+              </span>
+              <span aria-hidden="true">•</span>
+              <span>
+                ACC <span className="text-white font-bold">{accuracy}%</span>
+              </span>
+              {bestScore > 0 && (
+                <>
+                  <span aria-hidden="true">•</span>
+                  <span>
+                    BEST <span className="text-[#0A84FF] font-bold">{bestScore.toLocaleString()}</span>
+                    {bestAccuracy > 0 ? ` / ${bestAccuracy}%` : ''}
+                  </span>
+                </>
+              )}
             </div>
           </div>
         </div>
