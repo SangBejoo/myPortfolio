@@ -7,9 +7,6 @@ import {
   VolumeX,
   Eye,
   Play,
-  Shield,
-  Keyboard,
-  MousePointer,
 } from 'lucide-react'
 import { portfolioData } from '@/data/portfolioData'
 
@@ -66,30 +63,6 @@ export function LandingBriefing({
           <p className="text-sm sm:text-base text-apple-blue font-normal">
             {portfolioData.profile.role}
           </p>
-          <p className="text-sm text-[#6E6E73] max-w-lg mx-auto pt-2 leading-relaxed">
-            Hand-drawn targets pop up one by one in a paper arena. Hit them all to unlock project details, certifications, and contact info. Or skip straight to the standard portfolio.
-          </p>
-        </div>
-
-        {/* Instructions */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full pt-2 text-left">
-          <div className="bg-white border border-apple-border rounded-lg p-4 space-y-2">
-            <MousePointer size={16} strokeWidth={1.5} className="text-apple-text-secondary" aria-hidden="true" />
-            <p className="text-caption font-medium text-apple-text">Aim</p>
-            <p className="text-caption text-apple-text-secondary leading-relaxed">Move to aim, click to shoot</p>
-          </div>
-
-          <div className="bg-white border border-apple-border rounded-lg p-4 space-y-2">
-            <Shield size={16} strokeWidth={1.5} className="text-apple-text-secondary" aria-hidden="true" />
-            <p className="text-caption font-medium text-apple-text">Boss target</p>
-            <p className="text-caption text-apple-text-secondary leading-relaxed">Intelecto LMS needs 3 hits</p>
-          </div>
-
-          <div className="bg-white border border-apple-border rounded-lg p-4 space-y-2">
-            <Keyboard size={16} strokeWidth={1.5} className="text-apple-text-secondary" aria-hidden="true" />
-            <p className="text-caption font-medium text-apple-text">Keyboard</p>
-            <p className="text-caption text-apple-text-secondary leading-relaxed">Tab to cycle, Enter or Space to shoot</p>
-          </div>
         </div>
 
         {/* Mobile notice */}
@@ -129,10 +102,6 @@ export function LandingBriefing({
             {isMuted ? <VolumeX size={16} strokeWidth={1.5} aria-hidden="true" /> : <Volume2 size={16} strokeWidth={1.5} aria-hidden="true" />}
             <span>Sound {isMuted ? 'off' : 'on'}</span>
           </button>
-
-          <span className="hidden sm:inline">
-            Three.js · Web Audio
-          </span>
         </div>
       </motion.div>
     </div>
